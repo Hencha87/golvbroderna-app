@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tidsplanering</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="assets/golvbroderna-logo.png" alt="Golvbröderna" />
+          <h1>Tidsplanering</h1>
+        </div>
+        <nav class="view-tabs" aria-label="Vy">
+          <button id="plannerViewButton" class="tab-button active" type="button">Schema</button>
+          <button id="adminViewButton" class="tab-button" type="button">Admin</button>
+        </nav>
+        <div class="role-cluster" aria-label="Behorighet">
+          <label for="roleSelect">Roll</label>
+          <select id="roleSelect">
+            <option value="editor">Planerare</option>
+            <option value="admin">Admin</option>
+            <option value="reader">Läsare</option>
+          </select>
+        </div>
+      </header>
+
+      <main>
+        <section id="plannerToolbar" class="toolbar" aria-label="Filter och vy">
+          <div class="field">
+            <label for="yearSelect">År</label>
+            <select id="yearSelect"></select>
+          </div>
+          <div class="field">
+            <label for="weekSelect">Gå till vecka</label>
+            <select id="weekSelect"></select>
+          </div>
+          <div class="field grow">
+            <label for="groupSortSelect">Sortera</label>
+            <select id="groupSortSelect"></select>
+          </div>
+          <button id="todayButton" class="primary-button today-button" type="button">
+            Visa dagens datum
+          </button>
+        </section>
+
+        <section class="planner-frame" aria-label="Tidsplanering">
+          <div id="plannerGrid" class="planner-grid"></div>
+        </section>
+
+        <section id="adminPanel" class="admin-panel" aria-label="Admin personal" hidden>
+          <nav class="admin-tabs" aria-label="Adminflikar">
+            <button id="adminYearsTab" class="admin-tab active" type="button">Redigera år</button>
+            <button id="adminUsersTab" class="admin-tab" type="button">Användare</button>
+            <button id="adminGroupsTab" class="admin-tab" type="button">Grupper</button>
+          </nav>
+
+          <div id="adminYearsPage" class="admin-card">
+            <div class="admin-header compact-header">
+              <div>
+                <p class="eyebrow">Admin</p>
+                <h2>Redigera år</h2>
+              </div>
+              <form id="addYearForm" class="add-staff-form">
+                <label for="newYearInput">Nytt år</label>
+                <input id="newYearInput" type="number" min="2025" max="2100" step="1" placeholder="2028" />
+                <button class="primary-button" type="submit">Lägg till år</button>
+              </form>
+            </div>
+            <div id="yearList" class="year-list"></div>
+          </div>
+
+          <div id="adminUsersPage" class="admin-card" hidden>
+            <div class="admin-header compact-header">
+              <div>
+                <p class="eyebrow">Admin</p>
+                <h2>Användare</h2>
+              </div>
+              <form id="addStaffForm" class="add-staff-form">
+                <label for="newStaffName">Ny person</label>
+                <input id="newStaffName" type="text" placeholder="Namn" />
+                <button class="primary-button" type="submit">Lägg till</button>
+              </form>
+            </div>
+            <div id="staffList" class="staff-list"></div>
+          </div>
+
+          <div id="adminGroupsPage" class="admin-card" hidden>
+            <div class="admin-header compact-header">
+              <div>
+                <p class="eyebrow">Admin</p>
+                <h2>Grupper</h2>
+              </div>
+              <form id="addGroupForm" class="add-staff-form">
+                <label for="newGroupName">Ny grupp</label>
+                <input id="newGroupName" type="text" placeholder="Gruppnamn" />
+                <input id="newGroupColor" class="group-color" type="color" value="#073987" aria-label="Färg för ny grupp" />
+                <button class="primary-button" type="submit">Lägg till</button>
+              </form>
+            </div>
+            <div id="groupList" class="group-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="cellDialog">
+      <form method="dialog" class="dialog-body">
+        <header>
+          <div>
+            <p id="dialogDate" class="eyebrow">Datum</p>
+            <h2 id="dialogPerson">Person</h2>
+          </div>
+          <button class="icon-button compact" value="cancel" type="submit" aria-label="Stäng">×</button>
+        </header>
+        <label for="cellText">Planering</label>
+        <textarea id="cellText" rows="5"></textarea>
+        <menu>
+          <button id="clearCellButton" class="ghost-button" value="clear" type="button">Rensa</button>
+          <button class="primary-button" value="save" type="submit">Spara</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
